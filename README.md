@@ -29,7 +29,7 @@ Se mantuvo el eje de trabajo en la gestión del proyecto, así como en la profun
 
 Para comenzar, el diseño de la simple consola implementada tiene bien configurados los puertos que conforman el manejo de las entradas y salidas. Tomando como única salida el display SSD1306, se realiza la comunicación a través del protocolo I2C (puertos PC4 y PC5). Con respecto a los pines de entrada, quedan definidos los pines del Puerto D (PD6, PD5, PD4 y PD2) con resistencias de pull-up activas.
 
-**Configuración de pines (Código Fig. 1)**
+**Configuración de pines **
 ```c
 int main(void) {
     // Seteo pin de interrupción PD2
@@ -63,7 +63,7 @@ Se implementaron funciones para la configuración de interrupciones y sus respec
 - **Timer1:** Configurado en modo CTC (Clear Timer on Compare Match) [3], con un prescaler de 1024, generando una interrupción cada 1 segundo para controlar la inactividad.
 - **INT0:** Habilitada en el pin PD2 para activarse con un flanco descendente, encargada de administrar el modo sleep (power down) y el estado de pausa.
 
-**Rutinas de Servicio (Código Fig. 2 y 3)**
+**Rutinas de Servicio **
 ```c
 // Rutina de servicio de interrupción Interna
 ISR(TIMER1_COMPA_vect) {
